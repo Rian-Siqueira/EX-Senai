@@ -17,13 +17,15 @@ class Livro:
             print(f"Livro {self.titulo } foi Devolvido")
             self.disponivel = True
         else:
-            print("O livro já foi devolvido")
+            print(f"O livro {self.titulo} já está na biblioteca")
     
     def emprestar(self):
         if self.disponivel == True:
             self.disponivel = False
+            print(f"O Livro {self.titulo} Foi emprestado")
         else:
-            print(f"O Livro {self.titulo} foi Emprestado")
+            print(f"Indisponível: o livro '{self.titulo}' já está emprestado.")
+            
 
 class Usuario:
     def __init__(self,nome,matricula):
@@ -35,8 +37,9 @@ class Usuario:
     def pegar_livro(self,livro):
         if len(self.emprestados) < self.limite:
             livro.emprestar()
-            self.emprestados.append(Livro) 
-           
+            self.emprestados.append(livro) 
+        else:
+            print(f"{self.nome} Atigiu o limite de livros")  
 class Aluno(Usuario):
     def __init__(self, nome, matricula):
         super().__init__(nome, matricula)
@@ -50,14 +53,20 @@ class Professor(Usuario):
 
 L1 = Livro("Tudo e Rio", "Carla Madeira", 302, False)
 L2 = Livro("L2", "A2", 304, True)
-L3 = Livro("L3", "A3", 301, False)
+L3 = Livro("L3", "A3", 301, True)
 A1 = Aluno("Rian", 67)
 A2 = Aluno("J", 76)
 
 
+#
+L1.emprestar() # --> Livro indisponíel
+print("-" * 50)
+ # --> devole o livro
+print("-" * 50)
+A1.pegar_livro(L2) # --> pega o livro dísponivel
+print("-" * 50)
+A1.pegar_livro(L3) #--> Atinge o limite de livros
+print("-" * 50)
+A2.pegar_livro(L1)
 
-A1.pegar_livro(L1)
-L1.devolver()
-print("-" * 80)
-L2.descrição()
 
