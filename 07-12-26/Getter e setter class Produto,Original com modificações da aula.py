@@ -82,6 +82,9 @@ class ProdutoEletronico(Produto):
         super().exibir()
         print(f"Garantia {self.get_garantia_meses()} meses")
 
+
+
+
 pp1 = ProdutoPerecivel("Macarrão", 55, 10, date(2026,10,20))
 pp2 = ProdutoEletronico("ff", 222, 25, 5)
 pp1.exibir()

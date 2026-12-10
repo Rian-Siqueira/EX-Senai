@@ -1,9 +1,14 @@
 class Aluno:
     def __init__(self,nome, idade, peso, mensalidade):
         self.__nome = ""
-        self.__idade = idade
-        self.__peso = peso
-        self.__mensalidade = mensalidade
+        self.__idade = 0
+        self.__peso = 0.0
+        self.__mensalidade = 0.0
+
+        self.set_nome(nome)
+        self.set_idade(idade)
+        self.set_peso(peso)
+        self.set_mensalidade(mensalidade) 
 
     def get_nome(self): return self.__nome
     def get_idade(self): return self.__idade
@@ -32,7 +37,7 @@ class Aluno:
             if (mensalidade) > 0:
                 self.__mensalidade = mensalidade
             else:
-                print("A mensalidade")
+                print("A mensalidade deve ser maior que 0")
 
     def exibir(self):
             print(f"Nome:{self.__nome}")
