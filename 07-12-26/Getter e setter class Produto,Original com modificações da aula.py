@@ -82,6 +82,10 @@ class ProdutoEletronico(Produto):
         super().exibir()
         print(f"Garantia {self.get_garantia_meses()} meses")
 
+class ProdutoDigital(Produto):
+  def __init__(self, nome, preço, estoque):
+      super().__init__(nome, preço, estoque)
+    
 
 
 
