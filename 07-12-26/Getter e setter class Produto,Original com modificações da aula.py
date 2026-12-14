@@ -104,11 +104,10 @@ class ProdutoDigital(Produto):
         print("O tamanho tem que ser maior que 0")
 
   def set_formato(self,formato):
-       if formato == "mP4":
+       if formato == "PDF":
            self.__formato = formato
        else:
            print("O formato deve ser PDF ")
-
 
   def exibir(self):
      super().exibir()
@@ -118,7 +117,7 @@ class ProdutoDigital(Produto):
 
 pp1 = ProdutoPerecivel("Macarrão", 55, 10, date(2026,10,20))
 pp2 = ProdutoEletronico("ff", 222, 25, 5)
-pp3 = ProdutoDigital("fone", 23, 5, 00, "mP4")
+pp3 = ProdutoDigital("fone", 23, 5, 100, "PDF")
 pp1.exibir()
 print("-" * 80)
 pp2.exibir()
