@@ -34,7 +34,7 @@ class Produto:
             print("O nome deve possuir de 2 a 100 Caracteres")
     
     def exibir(self):
-        print(f"Nome  {self.__nome}")
+        print(f"Nome: {self.__nome}")
         print(f"Preço: {self.__preço}")
         print(f"Estoque: {self.__estoque}")
 
@@ -83,14 +83,44 @@ class ProdutoEletronico(Produto):
         print(f"Garantia {self.get_garantia_meses()} meses")
 
 class ProdutoDigital(Produto):
-  def __init__(self, nome, preço, estoque):
+  def __init__(self, nome, preço, estoque,tamanho_mb,formato):
       super().__init__(nome, preço, estoque)
-    
+      self.__tamanho_mb = 0
+      self.__formato = ""
+      
+      self.set_tamanho_mb(tamanho_mb)
+      self.set_formato(formato) 
+       
+  def get_tamanho_mb(self):
+      return self.__tamanho_mb  
+  
+  def get_formato(self):
+      return self.__formato  
 
+  def set_tamanho_mb(self,tamanho_mb):
+      if tamanho_mb > 0:
+          self.__tamanho_mb = tamanho_mb
+      else:
+        print("O tamanho tem que ser maior que 0")
+
+  def set_formato(self,formato):
+       if formato == "mP4":
+           self.__formato = formato
+       else:
+           print("O formato deve ser PDF ")
+
+
+  def exibir(self):
+     super().exibir()
+     print(f"Tamanho: {self.get_tamanho_mb()} Mb")           
+     print(f"Formato: {self.get_formato()}")
 
 
 pp1 = ProdutoPerecivel("Macarrão", 55, 10, date(2026,10,20))
 pp2 = ProdutoEletronico("ff", 222, 25, 5)
+pp3 = ProdutoDigital("fone", 23, 5, 00, "mP4")
 pp1.exibir()
 print("-" * 80)
 pp2.exibir()
+print("-" * 80)
+pp3.exibir()

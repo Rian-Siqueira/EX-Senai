@@ -39,11 +39,16 @@ class Aluno:
             else:
                 print("A mensalidade deve ser maior que 0")
 
+    def aplicar_desconto(self,percentual):
+        self.__mensalidade *= (1-percentual / 100)
+        print(f"Desconto aplicado! Novo preço: R$ {self.__mensalidade}")            
+
     def exibir(self):
             print(f"Nome:{self.__nome}")
             print(f"Idade:{self.__idade} anos")
             print(f"Peso: {self.__peso} kg")
-            print(f"Mensalidade:R$ {self.__mensalidade}")   
+            print(f"Mensalidade: R$ {self.__mensalidade}")   
 
-a1 = Aluno("R", 22, 75, 240)
+a1 = Aluno("Rian", 22, 75, 1000)
 a1.exibir()      
+a1.aplicar_desconto(5)
