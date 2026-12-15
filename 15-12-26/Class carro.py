@@ -13,7 +13,7 @@ class Carro:
     def get_consumo_de_combustivel(self): return self.__consumo_de_combustivel
 
     def set_velocidade(self,velocidade):
-        if velocidade >= 0:
+        if velocidade != 0:
             self.__velocidade = velocidade
         else:
             print("VV")
@@ -41,3 +41,11 @@ C.freiar(5)
 C.exibir()
 print("-" * 80)
 
+class CarroAutomatico(Carro):
+    def __init__(self, marca, modelo, velocidade, consumo_de_combustivel,marcha):
+        super().__init__(marca, modelo, velocidade, consumo_de_combustivel)
+        self.__marcha = marcha
+
+    def get_marcha(self): return self.__marcha
+
+   
